@@ -1,0 +1,12 @@
+{
+  "iran_hosted_shadowrocket": {
+    "url": "https://github.com/bootmortis/iran-hosted-domains/releases/latest/download/shadowrocket.conf",
+    "kind": "shadowrocket_conf",
+    "outputs": ["iran-direct", "iran-proxy"]
+  },
+  "persian_blocker_ads": {
+    "url": "https://raw.githubusercontent.com/MasterKia/PersianBlocker/master/PersianBlockerAds-Domains.txt",
+    "kind": "domain_list",
+    "outputs": ["iran-ads-reject"]
+  }
+}

@@ -1,0 +1,3 @@
+# Domains explicitly requested to bypass the proxy.
+DOMAIN-SUFFIX,softpple.com,DIRECT
+DOMAIN-SUFFIX,softpple.business,DIRECT
