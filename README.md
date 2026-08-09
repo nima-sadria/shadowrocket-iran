@@ -11,9 +11,15 @@
 - `rules/iran-ads-reject.list`: تبلیغات و trackerهای فارسی برای مسدودسازی.
 - `configs/example.conf`: نمونه کانفیگ قابل وارد کردن در Shadowrocket.
 
+## لینک مستقیم کانفیگ
+
+برای افزودن مستقیم به Shadowrocket این لینک را وارد کنید:
+
+`https://raw.githubusercontent.com/nima-sadria/shadowrocket-iran/main/shadowIR.conf`
+
 ## استفاده
 
-در Shadowrocket، محتوای `configs/example.conf` را به‌عنوان کانفیگ وارد کنید. نام سیاست‌های `DIRECT`، `PROXY` و `REJECT` باید با نام‌های موجود در کانفیگ شما هماهنگ باشد.
+در Shadowrocket، `shadowIR.conf` را به‌عنوان کانفیگ remote اضافه کنید. نام سیاست‌های `DIRECT`، `PROXY` و `REJECT` باید با نام‌های موجود در کانفیگ شما هماهنگ باشد.
 
 قوانین منتشرشده پس از اولین انتشار مخزن از این الگو قابل استفاده‌اند:
 
