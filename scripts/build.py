@@ -59,6 +59,34 @@ def build_domain_list(text: str, policy: str) -> list[str]:
     return result
 
 
+def build_v2fly_domain_list(text: str, policy: str) -> list[str]:
+    """Parse a v2fly/domain-list-community style file into rules.
+
+    Lines look like `domain`, `full:domain`, `domain @attr`, `include:file`,
+    or `regexp:`/`keyword:` entries. Only plain and `full:` domain entries
+    are usable as Shadowrocket rules; everything else is skipped.
+    """
+    result = []
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        line = line.split()[0]  # drop trailing "@attribute" tags
+        if line.startswith(("include:", "regexp:", "keyword:")):
+            continue
+        if line.startswith("domain:"):
+            line = line[len("domain:"):]
+        if line.startswith("full:"):
+            domain = clean_domain(line[len("full:"):])
+            if domain:
+                result.append(f"DOMAIN,{domain},{policy}")
+            continue
+        domain = clean_domain(line)
+        if domain:
+            result.append(f"DOMAIN-SUFFIX,{domain},{policy}")
+    return result
+
+
 def write(name: str, rules: list[str]) -> None:
     unique = sorted(set(rules), key=lambda item: (item.split(",", 1)[0], item))
     path = OUT / f"{name}.list"
@@ -72,10 +100,16 @@ def write(name: str, rules: list[str]) -> None:
 def main() -> None:
     hosted = fetch(SOURCES["iran_hosted_shadowrocket"]["url"])
     ads = fetch(SOURCES["persian_blocker_ads"]["url"])
+    youtube = fetch(SOURCES["youtube_v2fly"]["url"])
     curated_direct = (ROOT / "sources" / "curated-direct.list").read_text(encoding="utf-8").splitlines()
     write("iran-direct", rules_from_conf(hosted, "DIRECT") + [line for line in curated_direct if line and not line.startswith("#")])
     curated_proxy = (ROOT / "sources" / "curated-proxy.list").read_text(encoding="utf-8").splitlines()
-    write("iran-proxy", rules_from_conf(hosted, "PROXY") + [line for line in curated_proxy if line and not line.startswith("#")])
+    write(
+        "iran-proxy",
+        rules_from_conf(hosted, "PROXY")
+        + [line for line in curated_proxy if line and not line.startswith("#")]
+        + build_v2fly_domain_list(youtube, "PROXY"),
+    )
     write("iran-ads-reject", build_domain_list(ads, "REJECT"))
 
 
