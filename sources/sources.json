@@ -8,5 +8,10 @@
     "url": "https://raw.githubusercontent.com/MasterKia/PersianBlocker/master/PersianBlockerAds-Domains.txt",
     "kind": "domain_list",
     "outputs": ["iran-ads-reject"]
+  },
+  "youtube_v2fly": {
+    "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+    "kind": "v2fly_domain_list",
+    "outputs": ["iran-proxy"]
   }
 }
