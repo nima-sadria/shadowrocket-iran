@@ -25,6 +25,7 @@ DOMAIN-SUFFIX,wide-youtube.l.google.com,PROXY
 DOMAIN-SUFFIX,withyoutube.com,PROXY
 DOMAIN-SUFFIX,x.com,PROXY
 DOMAIN-SUFFIX,youtu.be,PROXY
+DOMAIN-SUFFIX,youtube-3rd-party.com,PROXY
 DOMAIN-SUFFIX,youtube-nocookie.com,PROXY
 DOMAIN-SUFFIX,youtube-ui.l.google.com,PROXY
 DOMAIN-SUFFIX,youtube.ae,PROXY
